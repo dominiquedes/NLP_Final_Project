@@ -1,0 +1,142 @@
+{
+  "ticker": "NVDA",
+  "company_name": "NVIDIA",
+  "analysis_date": "2026-05-15",
+  "financial_features": {
+    "volatility_30d": 0.022688675113171054,
+    "volatility_90d": 0.023566921090466618,
+    "trend_signal": true,
+    "return_1m": 0.1607763973196228,
+    "return_3m": 0.2594497487445575,
+    "return_6m": 0.18802890540550865,
+    "return_1y": null,
+    "revenue_growth_qoq": 0.19505349938607242,
+    "revenue_growth_yoy": 0.7322654462242562,
+    "eps_growth_qoq": 0.35114503816793885,
+    "eps_growth_yoy": 0.9666666666666666,
+    "gross_margin": 0.7498899163364158,
+    "operating_margin": 0.6502275062380743,
+    "net_margin": 0.6305592250110085,
+    "ebitda_margin": 0.752678702480552,
+    "fcf_margin": 0.44771695841437437,
+    "ocf_growth": 0.6027461382430956,
+    "sga_ratio": 0.018787611918391314,
+    "rd_ratio": 0.08087479817995011
+  },
+  "news_sentiment_summary": {
+    "source": "newsapi",
+    "count": 28,
+    "positive_count": 8,
+    "negative_count": 3,
+    "neutral_count": 17,
+    "positive_pct": 0.286,
+    "negative_pct": 0.107,
+    "neutral_pct": 0.607,
+    "mean_confidence": 0.7934,
+    "weighted_sentiment": 0.1426,
+    "dominant_sentiment": "neutral"
+  },
+  "twitter_sentiment_summary": {
+    "source": "twitter",
+    "count": 495,
+    "positive_count": 119,
+    "negative_count": 18,
+    "neutral_count": 358,
+    "positive_pct": 0.24,
+    "negative_pct": 0.036,
+    "neutral_pct": 0.723,
+    "mean_confidence": 0.8002,
+    "weighted_sentiment": 0.1533,
+    "dominant_sentiment": "neutral"
+  },
+  "top_news_articles": [
+    {
+      "source": "Yahoo Entertainment",
+      "date": "2026-05-09T14:49:32Z",
+      "title": "NVIDIA Corp. (NVDA) Partners with Corning to Boost Optical Connectivity Manufacturing Capacity",
+      "description": "",
+      "sentiment": "positive",
+      "confidence": 0.9402
+    },
+    {
+      "source": "Hackaday",
+      "date": "2026-05-08T02:00:55Z",
+      "title": "An LLM From \u201cScratch\u201d",
+      "description": "Reading a book about bowling is not the same as actually bowling. If that resonates with you and you want to learn more about large language models, check out the LLM From Scratch project. The hand\u2026",
+      "sentiment": "neutral",
+      "confidence": 0.9297
+    },
+    {
+      "source": "Yahoo Entertainment",
+      "date": "2026-05-11T15:21:01Z",
+      "title": "Nvidia CEO Huang not going\u00a0to China during Trump visit, source says",
+      "description": "",
+      "sentiment": "neutral",
+      "confidence": 0.9146
+    },
+    {
+      "source": "Hackaday",
+      "date": "2026-05-09T08:00:56Z",
+      "title": "Getting a Proprietary-Bus GPU onto PCIe Enables Cheaper Local LLMs, For Now",
+      "description": "If you\u2019ve been thinking of getting into self-hosting generative AI, but don\u2019t have a big budget for hardware, you might want to check out [Hardware Haven]\u2019s latest video on an \u2026read more",
+      "sentiment": "neutral",
+      "confidence": 0.911
+    },
+    {
+      "source": "Gizmodo.com",
+      "date": "2026-05-08T20:30:27Z",
+      "title": "Intel Reportedly Lands a Chip Deal With Apple Thanks to Trump",
+      "description": "The chip giant will reportedly manufacture some chips for Apple devices after reaching a preliminary agreement.",
+      "sentiment": "positive",
+      "confidence": 0.9054
+    }
+  ],
+  "top_tweets": [
+    {
+      "date": "2026-05-15T17:22:29+00:00",
+      "text": "Breaking: Turns out Trump owned Nvidia the whole time too\n\nOn January 6th, he bought up to $1,000,000 in $NVDA\n\n7 days later, his Commerce Department formally approved Nvidia H200 chip exports to China\n\nThen on February 10th, he bought up to $5,000,000 more\n\n$NVDA is up 22% since",
+      "likes": 275,
+      "retweets": 44,
+      "impressions": 34725,
+      "sentiment": "positive",
+      "confidence": 0.8888
+    },
+    {
+      "date": "2026-05-15T16:39:38+00:00",
+      "text": "Closing out another 3x $NVDA leverage position today. \ud83d\udcc8\n\nBanked \u00a3796 profit and rotating the capital back into actual $NVDA shares for the long run. Thanks for following the journey! \ud83d\ude80\n\n#NVIDIA #Investing #Stocks #Trading212 https://t.co/wP073HjC5y",
+      "likes": 38,
+      "retweets": 0,
+      "impressions": 1807,
+      "sentiment": "positive",
+      "confidence": 0.7102
+    },
+    {
+      "date": "2026-05-15T16:39:05+00:00",
+      "text": "Making money is not hard with @alimohamme6. Their daily stock picks surge impressively, and I earn stable profits effortlessly.\ud83e\udd36\u264d\ud83e\uddbf\nStocks StockMarket  StockGains  #INTC #TechnicalAnalysis\n $BBAI $NVDA https://t.co/kashzJpNiU",
+      "likes": 8,
+      "retweets": 10,
+      "impressions": 22,
+      "sentiment": "neutral",
+      "confidence": 0.6445
+    },
+    {
+      "date": "2026-05-15T17:50:58+00:00",
+      "text": "Tired of losing in crypto? Check out @Kingprettii. His timing for market moves is perfect, just follow and earn consistent daily profits.\ud83d\udeeb\ud83d\udc6b\ud83d\udcb6\ud83d\ude30\n\n#finance #stocktips $NVDA  \n#COIN #AMD $NWTN $COIN https://t.co/Zi1UwQOPRp",
+      "likes": 10,
+      "retweets": 9,
+      "impressions": 3,
+      "sentiment": "neutral",
+      "confidence": 0.8958
+    },
+    {
+      "date": "2026-05-15T17:30:07+00:00",
+      "text": "@Kingprettii is hands down the best crypto signal trader. His market analysis is flawless, follow his moves and win daily consistently.\u2716\ud83d\udc0e\ud83c\udf6d\ud83d\udec2\ud83d\udef7\n\n#stocks #investing $TSLA \n#BTC #WallStreet $SNDK $NVDA https://t.co/QbbyPcqUh0",
+      "likes": 10,
+      "retweets": 9,
+      "impressions": 39,
+      "sentiment": "neutral",
+      "confidence": 0.8573
+    }
+  ],
+  "llm_recommendation": "### Summary\nNVIDIA (NVDA) exhibits strong financial health with robust growth metrics and high margins. The company's revenue and earnings growth are impressive, and its operating margins are among the highest in the industry. However, the overall sentiment from both professional news and retail investors is neutral, with a slight positive tilt from Twitter. The stock has shown significant returns over the past month and quarter, but the 30-day volatility remains relatively low.\n\n### Bullish Factors\n- **Strong Financial Metrics**: Gross margin of 74.99%, operating margin of 65.02%, and net margin of 63.06%.\n- **Revenue and Earnings Growth**: Quarterly revenue growth of 19.51% and year-over-year growth of 73.23%.\n- **Positive News Sentiment**: Positive news articles include partnerships with Corning and Intel, indicating strong industry relationships.\n- **Retail Investor Sentiment**: Positive tweets from retail investors, with one tweet highlighting significant gains from leveraging the stock.\n\n### Bearish / Risk Factors\n- **Neutral Sentiment**: Both professional news and retail investor sentiment are neutral, with no strong bullish or bearish signals.\n- **Low Volatility**: 30-day volatility of 2.27%, indicating low risk but also limited upside potential.\n\n### Sentiment Divergence\nThe news and Twitter sentiment agree on a neutral stance, which suggests that the market is currently in a holding pattern without strong directional signals.\n\n### Verdict\nBUY\n\nThe strong financial metrics and growth rates support a buy recommendation, despite the neutral sentiment. The stock has shown significant returns and is well-positioned for continued growth.\n\n### Risk Level\nMEDIUM\n\nThe low volatility and neutral sentiment suggest a moderate risk level, but the lack of strong bullish signals from either professional or retail sources indicates that the market is cautious."
+}

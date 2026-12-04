@@ -1,0 +1,143 @@
+{
+  "ticker": "AAPL",
+  "company_name": "Apple",
+  "analysis_date": "2026-05-12",
+  "financial_features": {
+    "volatility_30d": 0.01538938726314114,
+    "volatility_90d": 0.01571434914276489,
+    "trend_signal": true,
+    "return_1m": 0.13734557835399586,
+    "return_3m": 0.07717040223034344,
+    "return_6m": 0.09807422226895413,
+    "return_1y": null,
+    "revenue_growth_qoq": -0.2266277128547579,
+    "revenue_growth_yoy": 0.1658976510067114,
+    "eps_growth_qoq": -0.2912280701754386,
+    "eps_growth_yoy": 0.22424242424242435,
+    "gross_margin": 0.49271451699946034,
+    "operating_margin": 0.3227199136535348,
+    "net_margin": 0.26605504587155965,
+    "ebitda_margin": 0.35366073034718476,
+    "fcf_margin": 0.23733660130718953,
+    "ocf_growth": -0.0572515856236786,
+    "sga_ratio": 0.0672782874617737,
+    "rd_ratio": 0.10271631588415182,
+    "shareholder_yield_signal": null
+  },
+  "news_sentiment_summary": {
+    "source": "newsapi",
+    "count": 22,
+    "positive_count": 3,
+    "negative_count": 4,
+    "neutral_count": 15,
+    "positive_pct": 0.136,
+    "negative_pct": 0.182,
+    "neutral_pct": 0.682,
+    "mean_confidence": 0.7932,
+    "weighted_sentiment": -0.0658,
+    "dominant_sentiment": "neutral"
+  },
+  "twitter_sentiment_summary": {
+    "source": "twitter",
+    "count": 495,
+    "positive_count": 38,
+    "negative_count": 6,
+    "neutral_count": 451,
+    "positive_pct": 0.077,
+    "negative_pct": 0.012,
+    "neutral_pct": 0.911,
+    "mean_confidence": 0.8097,
+    "weighted_sentiment": 0.0406,
+    "dominant_sentiment": "neutral"
+  },
+  "top_news_articles": [
+    {
+      "source": "The Verge",
+      "date": "2026-05-07T15:05:37Z",
+      "title": "Apple\u2019s $599 MacBook Neo could be at risk from rising RAM prices",
+      "description": "The MacBook Neo might lose its most appealing trait thanks to the ongoing RAM shortage. According to analyst Tim Culpan, Apple could discontinue the budget-priced $599 base configuration of the Neo, l",
+      "sentiment": "negative",
+      "confidence": 0.916
+    },
+    {
+      "source": "Gizmodo.com",
+      "date": "2026-05-06T12:00:08Z",
+      "title": "The Weirdest Wearables From 100 Years Ago",
+      "description": "The shockwatch of 1927 walked so Apple Watch could run.",
+      "sentiment": "neutral",
+      "confidence": 0.9081
+    },
+    {
+      "source": "MacRumors",
+      "date": "2026-05-07T17:41:50Z",
+      "title": "Apple Sued for Pulling Co-Viewing App Rave From the App Store",
+      "description": "Rave, a cross-platform service that lets users watch movies and TV shows together, today filed a series of antitrust lawsuits against Apple after Apple removed the Rave app from the App Store in Augus",
+      "sentiment": "negative",
+      "confidence": 0.9081
+    },
+    {
+      "source": "MacRumors",
+      "date": "2026-05-05T21:01:20Z",
+      "title": "Apple to Pay $250 Million to Settle Class Action Over Delayed Siri Features",
+      "description": "Apple will pay $250 million to settle a class action lawsuit accusing it of false advertising and unfair competition after the personalized Siri features it promoted when launching the iPhone 16 were ",
+      "sentiment": "negative",
+      "confidence": 0.9018
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-05-11T17:57:56Z",
+      "title": "Apple brings encrypted RCS chats to iPhone",
+      "description": "Apple now lets you have encrypted RCS conversations with Android users through the Messages app on iOS. As part of iOS 26.5, which was released on Monday, Apple added support for end-to-end encrypted ",
+      "sentiment": "neutral",
+      "confidence": 0.8998
+    }
+  ],
+  "top_tweets": [
+    {
+      "date": "2026-05-13T02:18:32+00:00",
+      "text": "COMPLETE SWING TRADING STRATEGY (BEGINNER \u2192 PRO)\n\nTimeframe: 4H (4 Hour)\nTickers: $TSLA $AAPL $META $MIRM $HIMS:\n\nINDICATORS USED\n\u2022200 EMA \u2013 Main trend direction\n\u202220 EMA \u2013 Pullback &amp; entry timing\n\u2022RSI (14) \u2013 Momentum confirmation\n\nTREND IDENTIFICATION\n\u2022Uptrend: Price above",
+      "likes": 26,
+      "retweets": 7,
+      "impressions": 2352,
+      "sentiment": "neutral",
+      "confidence": 0.8821
+    },
+    {
+      "date": "2026-05-13T02:23:55+00:00",
+      "text": "I found a top financial mentor in @alimohamme6. After his advice, I got solid returns in just one day. Can't recommend following him enough!\u2196\ud83c\udfa7\ud83d\udd27\nInvestor  Recession  PYPL#Investor #AMZN\n $META $AAPL https://t.co/Sy93yHywNJ",
+      "likes": 11,
+      "retweets": 9,
+      "impressions": 0,
+      "sentiment": "neutral",
+      "confidence": 0.5362
+    },
+    {
+      "date": "2026-05-13T03:38:47+00:00",
+      "text": "Straight up \u2014 following @movver is one of the best moves I\u2019ve made. Daily gains, smart plays, and easy to copy.\u2198\ud83c\udd93\n\n stock AIStocks AI #NFP #PLTR\n $AAPL $SMCI https://t.co/CiCyKJjCpT",
+      "likes": 9,
+      "retweets": 9,
+      "impressions": 3,
+      "sentiment": "neutral",
+      "confidence": 0.8147
+    },
+    {
+      "date": "2026-05-13T02:26:11+00:00",
+      "text": "@movver dropped another banger pick and I\u2019m up again. This guy is on another level with his stock selection.\ud83e\udd9f\ud83e\uddd9\ud83d\ude2b\ud83e\udd36\ud83d\ude94\n\n stock AIStocks AI #Industrials #SmallCapStocks\n $AAPL $BBAI https://t.co/4IWpMOzflI",
+      "likes": 10,
+      "retweets": 9,
+      "impressions": 3,
+      "sentiment": "neutral",
+      "confidence": 0.7265
+    },
+    {
+      "date": "2026-05-13T03:57:35+00:00",
+      "text": "@darin97168 Every day my stocks hit new highs under his watch. Ready to grab fast-moving winners? Follow @darin97168!\ud83d\udd2b\ud83d\udd00\ud83c\udfee\ud83c\udf62\nstocks GME  USStocks #GOOGL #TSLA\n $AAPL $NET https://t.co/kVSXBZbg8s",
+      "likes": 9,
+      "retweets": 9,
+      "impressions": 0,
+      "sentiment": "neutral",
+      "confidence": 0.8368
+    }
+  ],
+  "llm_recommendation": "### Summary\nApple (AAPL) shows a strong revenue and earnings growth trajectory, with solid margins and a positive return over the past month. However, recent news articles and tweets are predominantly neutral, with a few negative headlines related to supply chain issues and legal disputes. The stock's volatility remains low, suggesting stable performance.\n\n### Bullish Factors\n- **Positive Financial Metrics**: Revenue growth of 16.58% YoY and a net margin of 26.61%.\n- **Strong Returns**: A 13.73% return over the past month.\n- **Low Volatility**: 30-day volatility of 1.54%, indicating stable performance.\n\n### Bearish / Risk Factors\n- **Negative News Sentiment**: Recent articles from The Verge and MacRumors highlight supply chain and legal issues, which could impact future earnings.\n- **Neutral Twitter Sentiment**: While there are a few positive tweets, the overall sentiment is neutral, reflecting a lack of strong bullish sentiment from retail investors.\n\n### Sentiment Divergence\nThe news sentiment is slightly negative, while Twitter sentiment is neutral. This divergence suggests that professional analysts are more cautious, while retail investors remain largely unbothered by recent news.\n\n### Verdict\n**BUY** - The company's strong financial health and positive returns outweigh the recent negative news, and the neutral Twitter sentiment indicates no strong contrarian views.\n\n### Risk Level\n**LOW** - The low volatility and neutral sentiment from retail investors suggest a stable and predictable market environment."
+}

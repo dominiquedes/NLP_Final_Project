@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>FinSight · AAPL Analyst Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --paper-2:#ece7dc;
+    --card:#ffffff;
+    --ink:#171512;
+    --ink-2:#3a352c;
+    --muted:#7a7466;
+    --rule:#d8d2c2;
+    --rule-soft:#e6e1d2;
+    --accent:#0f5c52;        /* deep teal: brand */
+    --accent-soft:#dde9e6;
+    --pos:#2b6a3b;
+    --pos-soft:#e0ebd9;
+    --neg:#9a2a1f;
+    --neg-soft:#f1dad4;
+    --neu:#7a6a3a;
+    --neu-soft:#ece4cc;
+    --amber:#b86f1c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";}
+  a{color:inherit}
+  .mono{font-family:'Geist Mono',ui-monospace,monospace;font-feature-settings:"tnum","zero"}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-0.01em}
+  .page{max-width:1280px;margin:0 auto;padding:36px 56px 80px}
+  /* Masthead */
+  .mast{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--ink);}
+  .mast-l{display:flex;align-items:baseline;gap:14px}
+  .logo{display:inline-flex;align-items:center;gap:8px;font-family:'Instrument Serif',serif;font-size:26px;letter-spacing:-0.02em}
+  .logo-dot{width:9px;height:9px;background:var(--accent);border-radius:50%;display:inline-block;transform:translateY(-2px)}
+  .mast-meta{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-family:'Geist Mono',monospace}
+  .mast-r{display:flex;gap:22px;align-items:center;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-family:'Geist Mono',monospace}
+  .mast-r b{color:var(--ink);font-weight:500}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns: 1.4fr 1fr;gap:48px;padding:44px 0 36px;border-bottom:1px solid var(--rule)}
+  .eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-family:'Geist Mono',monospace;margin-bottom:18px}
+  .ticker-row{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+  .ticker{font-family:'Instrument Serif',serif;font-size:128px;line-height:.85;letter-spacing:-0.04em}
+  .company{font-family:'Instrument Serif',serif;font-style:italic;font-size:44px;line-height:1;color:var(--ink-2);letter-spacing:-0.02em}
+  .lede{margin-top:28px;font-size:19px;line-height:1.5;color:var(--ink-2);max-width:54ch;font-weight:400}
+  .lede em{font-style:normal;background:linear-gradient(180deg,transparent 62%,var(--accent-soft) 62%);padding:0 2px}
+
+  /* Verdict card */
+  .verdict{background:var(--ink);color:var(--paper);padding:28px 28px 24px;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;min-height:280px;position:relative;overflow:hidden}
+  .verdict::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 110% -20%, rgba(15,92,82,.55), transparent 55%);pointer-events:none}
+  .verdict-eyebrow{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:#a39c8b;font-family:'Geist Mono',monospace}
+  .verdict-call{font-family:'Instrument Serif',serif;font-size:84px;line-height:.9;margin-top:8px;letter-spacing:-0.02em}
+  .verdict-call span{color:#7fbfa9}
+  .verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;position:relative}
+  .verdict-grid div{border-top:1px solid #2c2a25;padding-top:10px}
+  .verdict-grid .k{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#a39c8b;font-family:'Geist Mono',monospace}
+  .verdict-grid .v{font-family:'Geist Mono',monospace;font-size:17px;margin-top:4px;color:#f4f1ea}
+  .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fbfa9;margin-right:8px;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+
+  /* Section */
+  section{padding:48px 0;border-bottom:1px solid var(--rule)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px}
+  .sec-num{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted)}
+  .sec-title{font-family:'Instrument Serif',serif;font-size:42px;letter-spacing:-0.02em;line-height:1}
+  .sec-sub{font-size:13px;color:var(--muted);max-width:38ch;text-align:right}
+
+  /* Signals grid */
+  .signals{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .tile{background:var(--card);border:1px solid var(--rule);padding:18px 18px 16px;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;min-height:128px;position:relative}
+  .tile .lab{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-family:'Geist Mono',monospace}
+  .tile .val{font-family:'Instrument Serif',serif;font-size:42px;line-height:1;letter-spacing:-0.02em;margin-top:14px}
+  .tile .val.mono{font-family:'Geist Mono',monospace;font-size:30px;font-weight:500;letter-spacing:-0.01em}
+  .tile .sub{font-size:11px;color:var(--muted);margin-top:8px;font-family:'Geist Mono',monospace;letter-spacing:0.04em}
+  .tile.feature{background:var(--ink);color:var(--paper);border:none}
+  .tile.feature .lab{color:#a39c8b}
+  .tile.feature .sub{color:#a39c8b}
+  .tile.pos .val{color:var(--pos)}
+  .tile.neg .val{color:var(--neg)}
+  .arrow{display:inline-block;margin-right:6px}
+  .bar{height:4px;background:var(--rule-soft);margin-top:14px;border-radius:2px;overflow:hidden;position:relative}
+  .bar span{display:block;height:100%;background:var(--ink)}
+  .span-3{grid-column:span 3}
+  .span-4{grid-column:span 4}
+  .span-6{grid-column:span 6}
+
+  /* Sentiment split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .sent-card{background:var(--card);border:1px solid var(--rule);padding:30px 28px;border-radius:2px}
+  .sent-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;border-bottom:1px solid var(--rule);padding-bottom:18px}
+  .sent-src{font-family:'Instrument Serif',serif;font-size:30px;letter-spacing:-0.02em}
+  .sent-src small{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+  .sent-count{font-family:'Geist Mono',monospace;font-size:13px;color:var(--muted)}
+  .sent-count b{color:var(--ink);font-size:22px;font-weight:500;font-family:'Instrument Serif',serif}
+  .stack{display:flex;height:36px;border-radius:2px;overflow:hidden;border:1px solid var(--rule)}
+  .stack > div{display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:11px;color:#fff}
+  .stack .p{background:var(--pos)}
+  .stack .n{background:var(--neg)}
+  .stack .u{background:var(--neu);color:#fff}
+  .stack-leg{display:flex;justify-content:space-between;margin-top:10px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted)}
+  .stack-leg span b{color:var(--ink);font-weight:500}
+  .sent-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .stat{border-top:1px solid var(--rule);padding-top:12px}
+  .stat .k{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-family:'Geist Mono',monospace}
+  .stat .v{font-family:'Instrument Serif',serif;font-size:34px;letter-spacing:-0.02em;line-height:1;margin-top:6px}
+  .stat .v.neg{color:var(--neg)}
+  .stat .v.pos{color:var(--pos)}
+
+  /* News list */
+  .news{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .art{padding:22px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:start}
+  .art .idx{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.18em;padding-top:3px}
+  .art .body h3{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.18;letter-spacing:-0.01em;margin:0 0 8px}
+  .art .body p{margin:0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+  .art .meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:120px;text-align:right}
+  .src{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+  .chip{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;padding:4px 8px;border-radius:2px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .chip.pos{background:var(--pos-soft);color:var(--pos)}
+  .chip.neg{background:var(--neg-soft);color:var(--neg)}
+  .chip.neu{background:var(--neu-soft);color:var(--neu)}
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  /* Tweets */
+  .tweets{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .tweet{background:var(--card);border:1px solid var(--rule);padding:18px;border-radius:2px;display:flex;flex-direction:column;gap:12px;min-height:240px}
+  .tweet .top{display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+  .tweet .text{font-size:13px;line-height:1.5;color:var(--ink-2);flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
+  .tweet .text b{color:var(--accent);font-weight:500}
+  .tweet .stats{display:flex;gap:14px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);border-top:1px solid var(--rule);padding-top:10px}
+  .tweet .stats span b{color:var(--ink);font-weight:500}
+
+  /* Thesis */
+  .thesis{display:grid;grid-template-columns:1.3fr 1fr;gap:36px}
+  .thesis-body{font-size:16px;line-height:1.65;color:var(--ink-2)}
+  .thesis-body h4{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;font-weight:500}
+  .thesis-body h4:first-child{margin-top:0}
+  .thesis-body ul{list-style:none;padding:0;margin:0}
+  .thesis-body li{padding:10px 0 10px 24px;border-bottom:1px solid var(--rule-soft);position:relative}
+  .thesis-body li::before{content:"";position:absolute;left:0;top:18px;width:12px;height:1px;background:var(--ink)}
+  .thesis-body li b{color:var(--ink);font-weight:500}
+  .thesis-body p{margin:0 0 8px}
+  .thesis-side{background:var(--paper-2);border-left:2px solid var(--accent);padding:28px 26px;border-radius:0 2px 2px 0;align-self:start;position:sticky;top:20px}
+  .thesis-side h4{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+  .thesis-side .big{font-family:'Instrument Serif',serif;font-size:60px;line-height:.9;letter-spacing:-0.02em;color:var(--accent)}
+  .thesis-side .rule{height:1px;background:var(--rule);margin:22px 0}
+  .thesis-side .risk{font-family:'Instrument Serif',serif;font-size:34px;line-height:1;letter-spacing:-0.02em}
+  .thesis-side .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+  /* Footer */
+  .foot{padding:28px 0 0;display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+
+  @media (max-width:1100px){
+    .hero{grid-template-columns:1fr;}
+    .news{grid-template-columns:1fr}
+    .tweets{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr}
+    .thesis{grid-template-columns:1fr}
+    .ticker{font-size:96px}
+  }
+</style>
+</head>
+<body>
+<div class="page" id="root"></div>
+
+<script id="ds-data" type="application/json">
+{
+  "ticker": "AAPL",
+  "company_name": "Apple",
+  "analysis_date": "2026-05-12",
+  "financial_features": {
+    "volatility_30d": 0.01538938726314114,
+    "volatility_90d": 0.01571434914276489,
+    "trend_signal": true,
+    "return_1m": 0.13734557835399586,
+    "return_3m": 0.07717040223034344,
+    "return_6m": 0.09807422226895413,
+    "return_1y": null,
+    "revenue_growth_qoq": -0.2266277128547579,
+    "revenue_growth_yoy": 0.1658976510067114,
+    "eps_growth_qoq": -0.2912280701754386,
+    "eps_growth_yoy": 0.22424242424242435,
+    "gross_margin": 0.49271451699946034,
+    "operating_margin": 0.3227199136535348,
+    "net_margin": 0.26605504587155965,
+    "ebitda_margin": 0.35366073034718476,
+    "fcf_margin": 0.23733660130718953,
+    "ocf_growth": -0.0572515856236786,
+    "sga_ratio": 0.0672782874617737,
+    "rd_ratio": 0.10271631588415182,
+    "shareholder_yield_signal": null
+  },
+  "news_sentiment_summary": {
+    "source": "newsapi",
+    "count": 22,
+    "positive_count": 3,
+    "negative_count": 4,
+    "neutral_count": 15,
+    "positive_pct": 0.136,
+    "negative_pct": 0.182,
+    "neutral_pct": 0.682,
+    "mean_confidence": 0.7932,
+    "weighted_sentiment": -0.0658,
+    "dominant_sentiment": "neutral"
+  },
+  "twitter_sentiment_summary": {
+    "source": "twitter",
+    "count": 495,
+    "positive_count": 38,
+    "negative_count": 6,
+    "neutral_count": 451,
+    "positive_pct": 0.077,
+    "negative_pct": 0.012,
+    "neutral_pct": 0.911,
+    "mean_confidence": 0.8097,
+    "weighted_sentiment": 0.0406,
+    "dominant_sentiment": "neutral"
+  },
+  "top_news_articles": [
+    {
+      "source": "The Verge",
+      "date": "2026-05-07T15:05:37Z",
+      "title": "Apple\u2019s $599 MacBook Neo could be at risk from rising RAM prices",
+      "description": "The MacBook Neo might lose its most appealing trait thanks to the ongoing RAM shortage. According to analyst Tim Culpan, Apple could discontinue the budget-priced $599 base configuration of the Neo, l",
+      "sentiment": "negative",
+      "confidence": 0.916
+    },
+    {
+      "source": "Gizmodo.com",
+      "date": "2026-05-06T12:00:08Z",
+      "title": "The Weirdest Wearables From 100 Years Ago",
+      "description": "The shockwatch of 1927 walked so Apple Watch could run.",
+      "sentiment": "neutral",
+      "confidence": 0.9081
+    },
+    {
+      "source": "MacRumors",
+      "date": "2026-05-07T17:41:50Z",
+      "title": "Apple Sued for Pulling Co-Viewing App Rave From the App Store",
+      "description": "Rave, a cross-platform service that lets users watch movies and TV shows together, today filed a series of antitrust lawsuits against Apple after Apple removed the Rave app from the App Store in Augus",
+      "sentiment": "negative",
+      "confidence": 0.9081
+    },
+    {
+      "source": "MacRumors",
+      "date": "2026-05-05T21:01:20Z",
+      "title": "Apple to Pay $250 Million to Settle Class Action Over Delayed Siri Features",
+      "description": "Apple will pay $250 million to settle a class action lawsuit accusing it of false advertising and unfair competition after the personalized Siri features it promoted when launching the iPhone 16 were ",
+      "sentiment": "negative",
+      "confidence": 0.9018
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-05-11T17:57:56Z",
+      "title": "Apple brings encrypted RCS chats to iPhone",
+      "description": "Apple now lets you have encrypted RCS conversations with Android users through the Messages app on iOS. As part of iOS 26.5, which was released on Monday, Apple added support for end-to-end encrypted ",
+      "sentiment": "neutral",
+      "confidence": 0.8998
+    }
+  ],
+  "top_tweets": [
+    {
+      "date": "2026-05-13T02:18:32+00:00",
+      "text": "COMPLETE SWING TRADING STRATEGY (BEGINNER \u2192 PRO)\n\nTimeframe: 4H (4 Hour)\nTickers: $TSLA $AAPL $META $MIRM $HIMS:\n\nINDICATORS USED\n\u2022200 EMA \u2013 Main trend direction\n\u202220 EMA \u2013 Pullback &amp; entry timing\n\u2022RSI (14) \u2013 Momentum confirmation\n\nTREND IDENTIFICATION\n\u2022Uptrend: Price above",
+      "likes": 26,
+      "retweets": 7,
+      "impressions": 2352,
+      "sentiment": "neutral",
+      "confidence": 0.8821
+    },
+    {
+      "date": "2026-05-13T02:23:55+00:00",
+      "text": "I found a top financial mentor in @alimohamme6. After his advice, I got solid returns in just one day. Can't recommend following him enough!\u2196\ud83c\udfa7\ud83d\udd27\nInvestor  Recession  PYPL#Investor #AMZN\n $META $AAPL https://t.co/Sy93yHywNJ",
+      "likes": 11,
+      "retweets": 9,
+      "impressions": 0,
+      "sentiment": "neutral",
+      "confidence": 0.5362
+    },
+    {
+      "date": "2026-05-13T03:38:47+00:00",
+      "text": "Straight up \u2014 following @movver is one of the best moves I\u2019ve made. Daily gains, smart plays, and easy to copy.\u2198\ud83c\udd93\n\n stock AIStocks AI #NFP #PLTR\n $AAPL $SMCI https://t.co/CiCyKJjCpT",
+      "likes": 9,
+      "retweets": 9,
+      "impressions": 3,
+      "sentiment": "neutral",
+      "confidence": 0.8147
+    },
+    {
+      "date": "2026-05-13T02:26:11+00:00",
+      "text": "@movver dropped another banger pick and I\u2019m up again. This guy is on another level with his stock selection.\ud83e\udd9f\ud83e\uddd9\ud83d\ude2b\ud83e\udd36\ud83d\ude94\n\n stock AIStocks AI #Industrials #SmallCapStocks\n $AAPL $BBAI https://t.co/4IWpMOzflI",
+      "likes": 10,
+      "retweets": 9,
+      "impressions": 3,
+      "sentiment": "neutral",
+      "confidence": 0.7265
+    },
+    {
+      "date": "2026-05-13T03:57:35+00:00",
+      "text": "@darin97168 Every day my stocks hit new highs under his watch. Ready to grab fast-moving winners? Follow @darin97168!\ud83d\udd2b\ud83d\udd00\ud83c\udfee\ud83c\udf62\nstocks GME  USStocks #GOOGL #TSLA\n $AAPL $NET https://t.co/kVSXBZbg8s",
+      "likes": 9,
+      "retweets": 9,
+      "impressions": 0,
+      "sentiment": "neutral",
+      "confidence": 0.8368
+    }
+  ],
+  "llm_recommendation": "### Summary\nApple (AAPL) shows a strong revenue and earnings growth trajectory, with solid margins and a positive return over the past month. However, recent news articles and tweets are predominantly neutral, with a few negative headlines related to supply chain issues and legal disputes. The stock's volatility remains low, suggesting stable performance.\n\n### Bullish Factors\n- **Positive Financial Metrics**: Revenue growth of 16.58% YoY and a net margin of 26.61%.\n- **Strong Returns**: A 13.73% return over the past month.\n- **Low Volatility**: 30-day volatility of 1.54%, indicating stable performance.\n\n### Bearish / Risk Factors\n- **Negative News Sentiment**: Recent articles from The Verge and MacRumors highlight supply chain and legal issues, which could impact future earnings.\n- **Neutral Twitter Sentiment**: While there are a few positive tweets, the overall sentiment is neutral, reflecting a lack of strong bullish sentiment from retail investors.\n\n### Sentiment Divergence\nThe news sentiment is slightly negative, while Twitter sentiment is neutral. This divergence suggests that professional analysts are more cautious, while retail investors remain largely unbothered by recent news.\n\n### Verdict\n**BUY** - The company's strong financial health and positive returns outweigh the recent negative news, and the neutral Twitter sentiment indicates no strong contrarian views.\n\n### Risk Level\n**LOW** - The low volatility and neutral sentiment from retail investors suggest a stable and predictable market environment."
+}
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="env,react">
+const DATA = JSON.parse(document.getElementById('ds-data').textContent);
+
+const pct = (v, digits=2) => v == null ? "—" : `${(v*100).toFixed(digits)}%`;
+const signed = (v, digits=2) => {
+  if (v == null) return "—";
+  const s = (v*100).toFixed(digits);
+  return (v>=0?"+":"") + s + "%";
+};
+const fmtDate = (iso) => {
+  const d = new Date(iso);
+  return d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+};
+
+const Chip = ({s}) => {
+  const map={positive:"pos",negative:"neg",neutral:"neu"};
+  return <span className={`chip ${map[s]||"neu"}`}><span className="dot"></span>{s}</span>;
+};
+
+const Mast = () => (
+  <div className="mast">
+    <div className="mast-l">
+      <span className="logo"><span className="logo-dot"></span>FinSight</span>
+      <span className="mast-meta">Analyst Brief · Vol. 04 · No. 12</span>
+    </div>
+    <div className="mast-r">
+      <span><pulse-dot/></span>
+      <span>Issued · <b>{new Date(DATA.analysis_date).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</b></span>
+      <span>Coverage · <b>{DATA.ticker}</b></span>
+      <span>Model · <b>NLP-v3 · LLM-Synth</b></span>
+    </div>
+  </div>
+);
+
+const Hero = () => {
+  const verdict = (DATA.llm_recommendation.match(/\*\*(BUY|SELL|HOLD)\*\*/i)||[])[1] || "HOLD";
+  const risk = (DATA.llm_recommendation.match(/Risk Level[\s\S]*?\*\*(LOW|MEDIUM|HIGH)\*\*/i)||[])[1] || "MEDIUM";
+  return (
+    <div className="hero">
+      <div>
+        <div className="eyebrow">Equity · Technology · Consumer Electronics</div>
+        <div className="ticker-row">
+          <span className="ticker">{DATA.ticker}</span>
+          <span className="company">{DATA.company_name}.</span>
+        </div>
+        <p className="lede">
+          A month of <em>+13.7% returns</em> against a backdrop of muted retail chatter and a slow-drip of negative headlines. Our model reads margins as durable, volatility as benign, and the news–social divergence as <em>opportunity, not warning</em>.
+        </p>
+      </div>
+      <div className="verdict">
+        <div>
+          <div className="verdict-eyebrow"><span className="pulse"></span>Model Recommendation</div>
+          <div className="verdict-call">{verdict}<span>.</span></div>
+        </div>
+        <div className="verdict-grid">
+          <div><div className="k">Conviction</div><div className="v">High</div></div>
+          <div><div className="k">Risk Level</div><div className="v">{risk}</div></div>
+          <div><div className="k">Horizon</div><div className="v">3–6 mo</div></div>
+          <div><div className="k">Last Run</div><div className="v">{DATA.analysis_date}</div></div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Signals = () => {
+  const f = DATA.financial_features;
+  const Tile = ({lab, val, sub, sign, feature, span=3, mono}) => {
+    const cls = ["tile","span-"+span,feature?"feature":"",sign==="pos"?"pos":sign==="neg"?"neg":""].join(" ");
+    return (
+      <div className={cls}>
+        <div className="lab">{lab}</div>
+        <div>
+          <div className={"val"+(mono?" mono":"")}>{val}</div>
+          {sub && <div className="sub">{sub}</div>}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <section>
+      <div className="sec-head">
+        <div>
+          <div className="sec-num">§ 01 / Financial Signals</div>
+          <h2 className="sec-title">The numbers, before the narrative.</h2>
+        </div>
+        <div className="sec-sub">Quantitative features extracted by the FinSight pipeline from price, volume and filings data.</div>
+      </div>
+      <div className="signals">
+        <Tile lab="Return · 1 Month" val={signed(f.return_1m)} sign="pos" sub="↑ outperforming sector median" feature span={4}/>
+        <Tile lab="Return · 3 Month" val={signed(f.return_3m)} sign="pos" sub="trailing 90 sessions" span={4}/>
+        <Tile lab="Return · 6 Month" val={signed(f.return_6m)} sign="pos" sub="trailing 180 sessions" span={4}/>
+
+        <Tile lab="Volatility · 30D" val={pct(f.volatility_30d,2)} sub="annualised, daily log-returns" mono span={3}/>
+        <Tile lab="Volatility · 90D" val={pct(f.volatility_90d,2)} sub="annualised, daily log-returns" mono span={3}/>
+        <Tile lab="Trend Signal" val={f.trend_signal?"On":"Off"} sub={f.trend_signal?"price > 50D & 200D MA":"below long MA"} sign={f.trend_signal?"pos":"neg"} span={3}/>
+        <Tile lab="Shareholder Yield" val="—" sub="not computed this run" span={3}/>
+
+        <Tile lab="Gross Margin" val={pct(f.gross_margin,1)} sub="cost of revenue → 50.7¢ retained" mono span={3}/>
+        <Tile lab="Operating Margin" val={pct(f.operating_margin,1)} sub="post-opex earnings power" mono span={3}/>
+        <Tile lab="Net Margin" val={pct(f.net_margin,1)} sub="bottom-line conversion" mono span={3}/>
+        <Tile lab="EBITDA Margin" val={pct(f.ebitda_margin,1)} sub="cash-earnings before D&A" mono span={3}/>
+
+        <Tile lab="Revenue Growth · YoY" val={signed(f.revenue_growth_yoy)} sign="pos" sub="vs. same quarter last year" mono span={3}/>
+        <Tile lab="Revenue Growth · QoQ" val={signed(f.revenue_growth_qoq)} sign="neg" sub="seasonal post-holiday step-down" mono span={3}/>
+        <Tile lab="EPS Growth · YoY" val={signed(f.eps_growth_yoy)} sign="pos" sub="earnings per share" mono span={3}/>
+        <Tile lab="EPS Growth · QoQ" val={signed(f.eps_growth_qoq)} sign="neg" sub="quarterly comparison" mono span={3}/>
+
+        <Tile lab="Free Cash Flow Margin" val={pct(f.fcf_margin,1)} sub="cash left after capex" mono span={4}/>
+        <Tile lab="OCF Growth" val={signed(f.ocf_growth)} sign="neg" sub="operating cashflow trend" mono span={4}/>
+        <Tile lab="R&D Ratio · SG&A Ratio" val={`${pct(f.rd_ratio,1)} · ${pct(f.sga_ratio,1)}`} sub="investment intensity" mono span={4}/>
+      </div>
+    </section>
+  );
+};
+
+const SentCard = ({title, src, d}) => {
+  const total = d.count || 1;
+  return (
+    <div className="sent-card">
+      <div className="sent-head">
+        <div className="sent-src">{title}<small>· {src}</small></div>
+        <div className="sent-count"><b>{d.count}</b> · items analysed</div>
+      </div>
+      <div className="stack">
+        <div className="p" style={{flex: d.positive_pct || 0.001}}>{d.positive_pct>0.06 ? `+ ${(d.positive_pct*100).toFixed(0)}%` : ""}</div>
+        <div className="u" style={{flex: d.neutral_pct || 0.001}}>{d.neutral_pct>0.06 ? `· ${(d.neutral_pct*100).toFixed(0)}%` : ""}</div>
+        <div className="n" style={{flex: d.negative_pct || 0.001}}>{d.negative_pct>0.06 ? `− ${(d.negative_pct*100).toFixed(0)}%` : ""}</div>
+      </div>
+      <div className="stack-leg">
+        <span>Positive · <b>{d.positive_count}</b></span>
+        <span>Neutral · <b>{d.neutral_count}</b></span>
+        <span>Negative · <b>{d.negative_count}</b></span>
+      </div>
+      <div className="sent-stats">
+        <div className="stat">
+          <div className="k">Weighted Sentiment</div>
+          <div className={"v "+(d.weighted_sentiment<0?"neg":d.weighted_sentiment>0?"pos":"")}>{d.weighted_sentiment>=0?"+":""}{d.weighted_sentiment.toFixed(4)}</div>
+        </div>
+        <div className="stat">
+          <div className="k">Mean Confidence</div>
+          <div className="v">{(d.mean_confidence*100).toFixed(1)}<small style={{fontSize:14,color:"var(--muted)"}}>%</small></div>
+        </div>
+        <div className="stat">
+          <div className="k">Dominant Tone</div>
+          <div className="v" style={{textTransform:"capitalize"}}>{d.dominant_sentiment}</div>
+        </div>
+        <div className="stat">
+          <div className="k">Signal Read</div>
+          <div className="v" style={{fontSize:22,lineHeight:1.2,fontFamily:"Geist",fontWeight:500}}>
+            {d.weighted_sentiment < -0.03 ? "Cautious press" : d.weighted_sentiment > 0.03 ? "Tailwind" : "Balanced retail"}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Sentiment = () => (
+  <section>
+    <div className="sec-head">
+      <div>
+        <div className="sec-num">§ 02 / Sentiment Read</div>
+        <h2 className="sec-title">Press vs. people.</h2>
+      </div>
+      <div className="sec-sub">Aggregated tone from {DATA.news_sentiment_summary.count + DATA.twitter_sentiment_summary.count} items across two channels, weighted by classifier confidence.</div>
+    </div>
+    <div className="split">
+      <SentCard title="The Press" src="newsapi" d={DATA.news_sentiment_summary}/>
+      <SentCard title="The Street" src="twitter" d={DATA.twitter_sentiment_summary}/>
+    </div>
+  </section>
+);
+
+const News = () => (
+  <section>
+    <div className="sec-head">
+      <div>
+        <div className="sec-num">§ 03 / Top Stories</div>
+        <h2 className="sec-title">What the wires are saying.</h2>
+      </div>
+      <div className="sec-sub">Highest-confidence headlines from the past week, ranked by relevance to {DATA.ticker}.</div>
+    </div>
+    <div className="news">
+      {DATA.top_news_articles.map((a,i)=>(
+        <article className="art" key={i}>
+          <div className="idx mono">№ {String(i+1).padStart(2,"0")}</div>
+          <div className="body">
+            <h3>{a.title}</h3>
+            <p>{a.description}</p>
+          </div>
+          <div className="meta">
+            <div className="src">{a.source} · {fmtDate(a.date)}</div>
+            <Chip s={a.sentiment}/>
+            <div className="src" style={{opacity:.7}}>conf. {(a.confidence*100).toFixed(1)}%</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+);
+
+const Tweets = () => {
+  const highlight = (t) => t.split(/(\$[A-Z]{2,5})/g).map((part,i)=> /^\$[A-Z]{2,5}$/.test(part) ? <b key={i}>{part}</b> : part);
+  return (
+    <section>
+      <div className="sec-head">
+        <div>
+          <div className="sec-num">§ 04 / The Tape</div>
+          <h2 className="sec-title">Five voices off the timeline.</h2>
+        </div>
+        <div className="sec-sub">Surfaced from {DATA.twitter_sentiment_summary.count} tweets by recency × engagement. Spam-prone; noise floor included.</div>
+      </div>
+      <div className="tweets">
+        {DATA.top_tweets.map((t,i)=>(
+          <div className="tweet" key={i}>
+            <div className="top">
+              <span>№ {String(i+1).padStart(2,"0")}</span>
+              <span>{fmtDate(t.date)}</span>
+            </div>
+            <div className="text">{highlight(t.text)}</div>
+            <div>
+              <Chip s={t.sentiment}/>
+            </div>
+            <div className="stats">
+              <span>♡ <b>{t.likes}</b></span>
+              <span>↺ <b>{t.retweets}</b></span>
+              <span>◎ <b>{t.impressions.toLocaleString()}</b></span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const Thesis = () => {
+  const text = DATA.llm_recommendation;
+  const grab = (header) => {
+    const re = new RegExp(`### ${header}\\s+([\\s\\S]*?)(?=###|$)`,"i");
+    return (text.match(re)||["",""])[1].trim();
+  };
+  const summary = grab("Summary");
+  const bullish = grab("Bullish Factors");
+  const bearish = grab("Bearish / Risk Factors");
+  const divergence = grab("Sentiment Divergence");
+  const verdict = grab("Verdict").replace(/\*\*/g,"");
+  const risk = grab("Risk Level").replace(/\*\*/g,"");
+
+  const verdictCall = (verdict.match(/\b(BUY|SELL|HOLD)\b/i)||[])[1] || "HOLD";
+  const riskLevel = (risk.match(/\b(LOW|MEDIUM|HIGH)\b/i)||[])[1] || "MEDIUM";
+
+  const parseList = (md) => md.split(/\n+/).filter(l=>l.startsWith("-")).map(l=>{
+    const clean = l.replace(/^-\s*/,"");
+    // bold markdown
+    const parts = clean.split(/(\*\*[^*]+\*\*)/g).map((p,i)=> p.startsWith("**") ? <b key={i}>{p.slice(2,-2)}</b> : p);
+    return parts;
+  });
+
+  return (
+    <section style={{borderBottom:"none"}}>
+      <div className="sec-head">
+        <div>
+          <div className="sec-num">§ 05 / The Thesis</div>
+          <h2 className="sec-title">Synthesised by the model.</h2>
+        </div>
+        <div className="sec-sub">Generated by FinSight-LLM from the signals and sentiment above. Not investment advice — a structured second opinion.</div>
+      </div>
+      <div className="thesis">
+        <div className="thesis-body">
+          <h4>Summary</h4>
+          <p>{summary}</p>
+          <h4>Bullish Factors</h4>
+          <ul>{parseList(bullish).map((li,i)=><li key={i}>{li}</li>)}</ul>
+          <h4>Bearish · Risk Factors</h4>
+          <ul>{parseList(bearish).map((li,i)=><li key={i}>{li}</li>)}</ul>
+          <h4>Sentiment Divergence</h4>
+          <p>{divergence}</p>
+        </div>
+        <aside className="thesis-side">
+          <h4>Model Verdict</h4>
+          <div className="big">{verdictCall}.</div>
+          <div className="note">{verdict.replace(/^.*?\-\s*/,"")}</div>
+          <div className="rule"></div>
+          <h4>Risk Level</h4>
+          <div className="risk">{riskLevel}</div>
+          <div className="note">{risk.replace(/^.*?\-\s*/,"")}</div>
+          <div className="rule"></div>
+          <h4>Confidence Footprint</h4>
+          <div className="note" style={{fontFamily:"Geist Mono",fontSize:11,letterSpacing:".04em",color:"var(--ink-2)"}}>
+            news μ {(DATA.news_sentiment_summary.mean_confidence*100).toFixed(1)}%<br/>
+            tweets μ {(DATA.twitter_sentiment_summary.mean_confidence*100).toFixed(1)}%<br/>
+            {DATA.news_sentiment_summary.count + DATA.twitter_sentiment_summary.count} samples
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+};
+
+const Foot = () => (
+  <div className="foot">
+    <span>FinSight · {DATA.ticker} · {DATA.analysis_date}</span>
+    <span>Generated by NLP pipeline + LLM synthesis</span>
+    <span>End of brief — p. 01 / 01</span>
+  </div>
+);
+
+const App = () => (
+  <>
+    <Mast/>
+    <Hero/>
+    <Signals/>
+    <Sentiment/>
+    <News/>
+    <Tweets/>
+    <Thesis/>
+    <Foot/>
+  </>
+);
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

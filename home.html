@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 600px; }
+        input[type="text"] { width: 100%; padding: 8px; margin: 8px 0; }
+        button { padding: 8px 12px; }
+        #result { margin-top: 16px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Query Backend</h1>
+        <label for="queryInput">Enter value:</label>
+        <input id="queryInput" type="text" placeholder="Type something..." />
+        <button id="sendButton">Send</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const input = document.getElementById("queryInput");
+        const button = document.getElementById("sendButton");
+        const result = document.getElementById("result");
+
+        button.addEventListener("click", async () => {
+            const value = input.value.trim();
+            if (!value) {
+                result.textContent = "Please enter a value.";
+                return;
+            }
+
+            const url = `http://127.0.0.1:5000/features/${encodeURIComponent(value)}`;
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error("Request failed: " + response.status);
+                }
+
+                const data = await response.text();
+                result.textContent = data;
+            } catch (error) {
+                result.textContent = "Error: " + error.message;
+            }
+        });
+    </script>
+</body>
+</html>
